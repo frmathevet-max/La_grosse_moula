@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>La Grosse Moula 💰</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0D0D;
+    --surface: #161616;
+    --surface2: #1F1F1F;
+    --border: #2A2A2A;
+    --gold: #F5C542;
+    --gold2: #E0A800;
+    --green: #39D98A;
+    --red: #FF5C5C;
+    --text: #F0F0F0;
+    --muted: #666;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* SETUP SCREEN */
+  .setup-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .setup-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .setup-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  .setup-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    width: 100%;
+    text-align: left;
+  }
+
+  .setup-step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .setup-step-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .setup-step-text a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .setup-input-group {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .setup-input-group input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 10px 12px;
+    outline: none;
+    margin-top: 8px;
+  }
+  .setup-input-group input:focus { border-color: var(--gold); }
+
+  .btn-setup {
+    width: 100%;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-setup:active { background: var(--gold2); }
+
+  /* SYNC STATUS */
+  .sync-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    padding: 0 16px 8px;
+  }
+
+  .sync-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .sync-dot.ok      { background: var(--green); }
+  .sync-dot.saving  { background: var(--gold); animation: pulse 0.8s infinite; }
+  .sync-dot.error   { background: var(--red); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--bg);
+    padding: 20px 16px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .app-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .btn-add {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    border-radius: 50%;
+    width: 44px; height: 44px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    transition: transform 0.1s, background 0.1s;
+    flex-shrink: 0;
+  }
+  .btn-add:active { transform: scale(0.92); background: var(--gold2); }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 10px 8px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .stat-value.gold  { color: var(--gold); }
+  .stat-value.green { color: var(--green); }
+  .stat-value.muted { color: var(--muted); }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px 0;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab.active { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 700; }
+
+  .list {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .item-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    align-items: start;
+    overflow: hidden;
+  }
+  .item-card.vendu   { border-left: 3px solid var(--green); }
+  .item-card.stock   { border-left: 3px solid var(--gold); }
+  .item-card.partiel { border-left: 3px solid #F59E0B; }
+
+  .item-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    grid-column: 1;
+  }
+
+  .qty-badge {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--gold);
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  .item-meta {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    grid-column: 1;
+    margin-top: 2px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .status-dot.vendu   { background: var(--green); }
+  .status-dot.stock   { background: var(--gold); }
+  .status-dot.partiel { background: #F59E0B; }
+
+  .item-prices {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-end;
+  }
+
+  .price-row {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .marge-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  .marge-badge.pos     { color: var(--green); }
+  .marge-badge.neg     { color: var(--red); }
+  .marge-badge.pending { color: var(--muted); font-size: 12px; font-family: 'DM Mono', monospace; }
+
+  .item-actions {
+    grid-column: 1 / 3;
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-sell {
+    flex: 1;
+    background: var(--green);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-sell:active { opacity: 0.75; }
+
+  .btn-edit {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .btn-delete {
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn-delete:active { color: var(--red); }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 480px;
+    padding: 24px 20px 40px;
+    animation: slideUp 0.25s ease;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .form-group { margin-bottom: 14px; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 6px;
+  }
+
+  input, select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus { border-color: var(--gold); }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .qty-stepper {
+    display: flex;
+    align-items: center;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .qty-btn {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 700;
+    width: 44px; height: 44px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .qty-btn:active { background: var(--border); }
+
+  .qty-display {
+    flex: 1;
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-submit:active { background: var(--gold2); }
+
+  .btn-cancel {
+    width: 100%;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-text { font-size: 14px; line-height: 1.6; }
+
+  .loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+  }
+  .loading-spinner {
+    font-size: 32px;
+    margin-bottom: 12px;
+    animation: spin 1s linear infinite;
+    display: block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  select option { background: var(--surface2); }
+
+  #app { display: none; }
+</style>
+</head>
+<body>
+
+<!-- SETUP SCREEN -->
+<div id="setup-screen" class="setup-screen">
+  <div class="setup-title">La Grosse Moula 💰</div>
+  <div class="setup-sub">Configuration initiale — à faire une seule fois.<br>Tes données seront sauvegardées dans le cloud.</div>
+
+  <div class="setup-step">
+    <div class="setup-step-num">ÉTAPE 1</div>
+    <div class="setup-step-text">
+      Crée un compte gratuit sur <a href="https://jsonbin.io" target="_blank">jsonbin.io</a>
+    </div>
+  </div>
+
+  <div class="setup-step">
+    <div class="setup-step-num">ÉTAPE 2</div>
+    <div class="setup-step-text">
+      Dans le dashboard → <strong>API Keys</strong> → clique <strong>+ ADD API KEY</strong> → copie la clé
+      <div class="setup-input-group">
+        <input type="text" id="setup-apikey" placeholder="$2a$10$xxxxxxxxxxxxxxxxxxxx..." autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <div class="setup-step">
+    <div class="setup-step-num">ÉTAPE 3</div>
+    <div class="setup-step-text">
+      Si tu as déjà un Bin ID (installation précédente), colle-le ici. Sinon laisse vide, un nouveau sera créé automatiquement.
+      <div class="setup-input-group">
+        <input type="text" id="setup-binid" placeholder="Bin ID (optionnel)" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-setup" onclick="setupApp()">C'est parti 🚀</button>
+  <div id="setup-error" style="color:var(--red);font-size:13px;margin-top:12px;display:none"></div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="header">
+    <div class="header-top">
+      <div class="app-title">La Grosse Moula</div>
+      <button class="btn-add" onclick="openModal()">+</button>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-label">Investi</div>
+        <div class="stat-value gold" id="stat-investi">0€</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Marge nette</div>
+        <div class="stat-value green" id="stat-marge">0€</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">En stock</div>
+        <div class="stat-value muted" id="stat-stock">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sync-bar">
+    <div class="sync-dot" id="sync-dot"></div>
+    <span id="sync-label">Chargement...</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="setTab('tous')">Tous</div>
+    <div class="tab" onclick="setTab('stock')">Stock</div>
+    <div class="tab" onclick="setTab('vendu')">Vendus</div>
+  </div>
+
+  <div class="list" id="list">
+    <div class="loading"><span class="loading-spinner">⏳</span>Chargement des données...</div>
+  </div>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal">
+    <div class="modal-title" id="modal-add-title">Nouvel article</div>
+    <div class="form-group">
+      <label>Article</label>
+      <input type="text" id="f-nom" placeholder="Ex: Buffy Blu-ray" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label>Catégorie</label>
+      <select id="f-cat">
+        <option value="Blu-ray/DVD">Blu-ray / DVD</option>
+        <option value="Vinyle">Vinyle</option>
+        <option value="Photo argentique">Photo argentique</option>
+        <option value="Audio">Audio / HiFi</option>
+        <option value="Magic">Magic: The Gathering</option>
+        <option value="Déco">Déco</option>
+        <option value="Autre">Autre</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prix achat (€)</label>
+        <input type="number" id="f-achat" placeholder="0" inputmode="decimal" min="0" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>Prix vente (€)</label>
+        <input type="number" id="f-vente" placeholder="optionnel" inputmode="decimal" min="0" step="0.01">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Quantité</label>
+      <div class="qty-stepper">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <div class="qty-display" id="qty-display">1</div>
+        <button class="qty-btn" onclick="changeQty(+1)">+</button>
+      </div>
+    </div>
+    <button class="btn-submit" id="btn-submit-add" onclick="saveArticle()">Ajouter 💰</button>
+    <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+  </div>
+</div>
+
+<!-- SELL MODAL -->
+<div class="modal-overlay" id="modal-sell">
+  <div class="modal">
+    <div class="modal-title">Marquer vendu</div>
+    <div class="form-group">
+      <label>Prix de vente (€)</label>
+      <input type="number" id="sell-price" placeholder="0.00" inputmode="decimal" min="0" step="0.01">
+    </div>
+    <div class="form-group" id="sell-qty-group" style="display:none">
+      <label>Quantité vendue</label>
+      <div class="qty-stepper">
+        <button class="qty-btn" onclick="changeSellQty(-1)">−</button>
+        <div class="qty-display" id="sell-qty-display">1</div>
+        <button class="qty-btn" onclick="changeSellQty(+1)">+</button>
+      </div>
+    </div>
+    <button class="btn-submit" onclick="confirmSell()">Confirmer ✅</button>
+    <button class="btn-cancel" onclick="closeSellModal()">Annuler</button>
+  </div>
+</div>
+
+<script>
+  // ── CONFIG ──────────────────────────────────────────────────────────────
+  const LS_KEY     = 'lgm_config';
+  const JSONBIN_BASE = 'https://api.jsonbin.io/v3';
+
+  let cfg = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+  let articles = [];
+  let currentTab = 'tous';
+  let sellTargetId = null;
+  let editTargetId = null;
+  let formQty = 1;
+  let sellQty = 1;
+  let saveTimer = null;
+
+  // ── INIT ─────────────────────────────────────────────────────────────────
+  if (cfg && cfg.apiKey && cfg.binId) {
+    showApp();
+    loadData();
+  } else {
+    document.getElementById('setup-screen').style.display = 'flex';
+  }
+
+  function showApp() {
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  }
+
+  // ── SETUP ────────────────────────────────────────────────────────────────
+  async function setupApp() {
+    const apiKey = document.getElementById('setup-apikey').value.trim();
+    const binId  = document.getElementById('setup-binid').value.trim();
+    const errEl  = document.getElementById('setup-error');
+    errEl.style.display = 'none';
+
+    if (!apiKey) { errEl.textContent = 'Colle ta clé API.'; errEl.style.display = 'block'; return; }
+
+    const btn = document.querySelector('.btn-setup');
+    btn.textContent = 'Connexion...';
+    btn.disabled = true;
+
+    try {
+      if (binId) {
+        // Verify existing bin
+        const r = await fetch(`${JSONBIN_BASE}/b/${binId}/latest`, {
+          headers: { 'X-Master-Key': apiKey }
+        });
+        if (!r.ok) throw new Error('Bin introuvable ou clé invalide.');
+        const data = await r.json();
+        articles = data.record.articles || [];
+        cfg = { apiKey, binId };
+        localStorage.setItem(LS_KEY, JSON.stringify(cfg));
+        showApp();
+        render();
+        setSyncStatus('ok', 'Données chargées');
+      } else {
+        // Create new bin
+        const r = await fetch(`${JSONBIN_BASE}/b`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': apiKey,
+            'X-Bin-Name': 'la-grosse-moula',
+            'X-Bin-Private': 'true'
+          },
+          body: JSON.stringify({ articles: [] })
+        });
+        if (!r.ok) throw new Error('Clé API invalide ou erreur réseau.');
+        const data = await r.json();
+        cfg = { apiKey, binId: data.metadata.id };
+        localStorage.setItem(LS_KEY, JSON.stringify(cfg));
+        showApp();
+        render();
+        setSyncStatus('ok', 'Bin créé · ID: ' + cfg.binId);
+        // Show bin ID to user for future reference
+        alert('✅ Tout est prêt !\n\nNote ton Bin ID pour le retrouver plus tard :\n' + cfg.binId);
+      }
+    } catch(e) {
+      errEl.textContent = e.message;
+      errEl.style.display = 'block';
+      btn.textContent = "C'est parti 🚀";
+      btn.disabled = false;
+    }
+  }
+
+  // ── JSONBIN I/O ──────────────────────────────────────────────────────────
+  async function loadData() {
+    setSyncStatus('saving', 'Chargement...');
+    try {
+      const r = await fetch(`${JSONBIN_BASE}/b/${cfg.binId}/latest`, {
+        headers: { 'X-Master-Key': cfg.apiKey }
+      });
+      if (!r.ok) throw new Error();
+      const data = await r.json();
+      articles = (data.record.articles || []).map(migrate);
+      render();
+      setSyncStatus('ok', 'Synchronisé');
+    } catch {
+      setSyncStatus('error', 'Erreur de chargement');
+      document.getElementById('list').innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><div class="empty-text">Impossible de charger les données.<br>Vérifie ta connexion.</div></div>`;
+    }
+  }
+
+  function scheduleSave() {
+    setSyncStatus('saving', 'Sauvegarde...');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(pushData, 800);
+  }
+
+  async function pushData() {
+    try {
+      const r = await fetch(`${JSONBIN_BASE}/b/${cfg.binId}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Master-Key': cfg.apiKey
+        },
+        body: JSON.stringify({ articles })
+      });
+      if (!r.ok) throw new Error();
+      setSyncStatus('ok', 'Synchronisé · ' + nowTime());
+    } catch {
+      setSyncStatus('error', 'Erreur de sauvegarde');
+    }
+  }
+
+  function nowTime() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+
+  function setSyncStatus(state, label) {
+    const dot = document.getElementById('sync-dot');
+    const lbl = document.getElementById('sync-label');
+    dot.className = 'sync-dot ' + state;
+    lbl.textContent = label;
+  }
+
+  // ── DATA HELPERS ─────────────────────────────────────────────────────────
+  function migrate(a) {
+    if (a.qtyAchat === undefined) {
+      return { ...a, qtyAchat: 1, qtyVendu: (a.statut === 'vendu' ? 1 : 0) };
+    }
+    return a;
+  }
+
+  function getStatut(a) {
+    if (a.qtyVendu === 0) return 'stock';
+    if (a.qtyVendu >= a.qtyAchat) return 'vendu';
+    return 'partiel';
+  }
+
+  function fmt(n) {
+    if (n === null || n === undefined) return '—';
+    return n % 1 === 0 ? n + '€' : n.toFixed(2) + '€';
+  }
+
+  function today() {
+    const d = new Date();
+    return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+  }
+
+  // ── RENDER ───────────────────────────────────────────────────────────────
+  function render() {
+    const list = document.getElementById('list');
+    const filtered = articles.filter(a => {
+      const s = getStatut(a);
+      if (currentTab === 'stock')  return s === 'stock' || s === 'partiel';
+      if (currentTab === 'vendu') return s === 'vendu';
+      return true;
+    });
+
+    const totalAchat = articles.reduce((s,a) => s + a.achat * a.qtyAchat, 0);
+    const totalMarge = articles.reduce((s,a) => {
+      if (!a.vente || a.qtyVendu === 0) return s;
+      return s + (a.vente - a.achat) * a.qtyVendu;
+    }, 0);
+    const nbStock = articles.reduce((s,a) => s + (a.qtyAchat - a.qtyVendu), 0);
+
+    document.getElementById('stat-investi').textContent = fmt(totalAchat);
+    document.getElementById('stat-marge').textContent = (totalMarge >= 0 ? '+' : '') + fmt(totalMarge);
+    document.getElementById('stat-stock').textContent = nbStock + ' article' + (nbStock > 1 ? 's' : '');
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty"><div class="empty-icon">💸</div><div class="empty-text">Rien ici pour l'instant.<br>Tape + pour ajouter un article.</div></div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.slice().reverse().map(a => {
+      const statut = getStatut(a);
+      const qtyRestant = a.qtyAchat - a.qtyVendu;
+      const marge = a.vente !== null && a.qtyVendu > 0 ? (a.vente - a.achat) * a.qtyVendu : null;
+      const margePct = a.vente !== null && a.achat > 0 ? Math.round((a.vente - a.achat) / a.achat * 100) : null;
+
+      const qtyLabel = a.qtyAchat > 1
+        ? `<span class="qty-badge">×${a.qtyAchat}${a.qtyVendu > 0 ? ` · ${qtyRestant} restant` : ''}</span>`
+        : '';
+
+      const margeHtml = marge !== null
+        ? `<div class="marge-badge ${marge >= 0 ? 'pos' : 'neg'}">${marge >= 0 ? '+' : ''}${fmt(marge)}<span style="font-family:'DM Mono';font-size:11px;color:var(--muted);margin-left:4px">${margePct}%</span></div>`
+        : `<div class="marge-badge pending">en stock</div>`;
+
+      let actions;
+      if (statut === 'stock' || statut === 'partiel') {
+        actions = `<div class="item-actions">
+          <button class="btn-sell" onclick="openSellModal(${a.id})">Vendu ✅</button>
+          <button class="btn-edit" onclick="openEditModal(${a.id})">✏️</button>
+          <button class="btn-delete" onclick="deleteArticle(${a.id})">🗑</button>
+        </div>`;
+      } else {
+        actions = `<div class="item-actions">
+          <button class="btn-edit" style="flex:1" onclick="openEditModal(${a.id})">Modifier ✏️</button>
+          <button class="btn-delete" onclick="deleteArticle(${a.id})">🗑</button>
+        </div>`;
+      }
+
+      return `
+        <div class="item-card ${statut}">
+          <div class="item-name">${a.nom}${qtyLabel}</div>
+          <div class="item-meta"><span class="status-dot ${statut}"></span>${a.cat} · ${a.date}</div>
+          <div class="item-prices">
+            <div class="price-row">⬇ ${fmt(a.achat)}</div>
+            ${a.vente !== null ? `<div class="price-row">⬆ ${fmt(a.vente)}</div>` : ''}
+            ${margeHtml}
+          </div>
+          ${actions}
+        </div>`;
+    }).join('');
+  }
+
+  function setTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.tab').forEach((t,i) => {
+      t.classList.toggle('active', ['tous','stock','vendu'][i] === tab);
+    });
+    render();
+  }
+
+  // ── ADD / EDIT ────────────────────────────────────────────────────────────
+  function openModal() {
+    editTargetId = null; formQty = 1;
+    document.getElementById('modal-add-title').textContent = 'Nouvel article';
+    document.getElementById('btn-submit-add').textContent = 'Ajouter 💰';
+    document.getElementById('qty-display').textContent = '1';
+    ['f-nom','f-achat','f-vente'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('f-cat').selectedIndex = 0;
+    document.getElementById('modal-add').classList.add('open');
+    setTimeout(() => document.getElementById('f-nom').focus(), 300);
+  }
+
+  function openEditModal(id) {
+    const a = articles.find(x => x.id === id);
+    if (!a) return;
+    editTargetId = id; formQty = a.qtyAchat;
+    document.getElementById('modal-add-title').textContent = 'Modifier';
+    document.getElementById('btn-submit-add').textContent = 'Enregistrer ✅';
+    document.getElementById('f-nom').value = a.nom;
+    document.getElementById('f-cat').value = a.cat;
+    document.getElementById('f-achat').value = a.achat;
+    document.getElementById('f-vente').value = a.vente !== null ? a.vente : '';
+    document.getElementById('qty-display').textContent = formQty;
+    document.getElementById('modal-add').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-add').classList.remove('open');
+    editTargetId = null;
+  }
+
+  function changeQty(delta) {
+    formQty = Math.max(1, formQty + delta);
+    document.getElementById('qty-display').textContent = formQty;
+  }
+
+  function saveArticle() {
+    const nom   = document.getElementById('f-nom').value.trim();
+    const cat   = document.getElementById('f-cat').value;
+    const achat = parseFloat(document.getElementById('f-achat').value);
+    const venteRaw = document.getElementById('f-vente').value;
+    const vente = venteRaw !== '' ? parseFloat(venteRaw) : null;
+
+    document.getElementById('f-nom').style.borderColor   = !nom ? 'var(--red)' : '';
+    document.getElementById('f-achat').style.borderColor = isNaN(achat) ? 'var(--red)' : '';
+    if (!nom || isNaN(achat)) return;
+
+    if (editTargetId !== null) {
+      const a = articles.find(x => x.id === editTargetId);
+      if (a) { a.nom = nom; a.cat = cat; a.achat = achat; a.vente = vente; a.qtyAchat = formQty; a.qtyVendu = Math.min(a.qtyVendu, formQty); }
+    } else {
+      articles.push({ id: Date.now(), nom, cat, achat, vente, qtyAchat: formQty, qtyVendu: vente !== null ? formQty : 0, date: today() });
+    }
+
+    closeModal(); render(); scheduleSave();
+  }
+
+  // ── SELL ──────────────────────────────────────────────────────────────────
+  function openSellModal(id) {
+    sellTargetId = id; sellQty = 1;
+    const a = articles.find(x => x.id === id);
+    document.getElementById('sell-price').value = '';
+    document.getElementById('sell-qty-display').textContent = '1';
+    document.getElementById('sell-qty-group').style.display = (a.qtyAchat - a.qtyVendu) > 1 ? 'block' : 'none';
+    document.getElementById('modal-sell').classList.add('open');
+    setTimeout(() => document.getElementById('sell-price').focus(), 300);
+  }
+
+  function closeSellModal() {
+    document.getElementById('modal-sell').classList.remove('open');
+    sellTargetId = null;
+  }
+
+  function changeSellQty(delta) {
+    const a = articles.find(x => x.id === sellTargetId);
+    const max = a ? a.qtyAchat - a.qtyVendu : 99;
+    sellQty = Math.min(max, Math.max(1, sellQty + delta));
+    document.getElementById('sell-qty-display').textContent = sellQty;
+  }
+
+  function confirmSell() {
+    const price = parseFloat(document.getElementById('sell-price').value);
+    if (isNaN(price)) return;
+    const a = articles.find(x => x.id === sellTargetId);
+    if (a) { a.vente = price; a.qtyVendu = Math.min(a.qtyAchat, a.qtyVendu + sellQty); }
+    closeSellModal(); render(); scheduleSave();
+  }
+
+  function deleteArticle(id) {
+    if (!confirm('Supprimer cet article ?')) return;
+    articles = articles.filter(a => a.id !== id);
+    render(); scheduleSave();
+  }
+
+  document.getElementById('modal-add').addEventListener('click',  e => { if (e.target === e.currentTarget) closeModal(); });
+  document.getElementById('modal-sell').addEventListener('click', e => { if (e.target === e.currentTarget) closeSellModal(); });
+</script>
+</body>
+</html>
